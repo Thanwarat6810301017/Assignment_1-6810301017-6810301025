@@ -1,49 +1,70 @@
 package th.ac.cdti.rottenpotatoes.acceptance;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import th.ac.cdti.rottenpotatoes.domain.Movie;
 import th.ac.cdti.rottenpotatoes.domain.MovieCatalog;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
+/** Step definitions for the movie features, run directly against the plain-Java domain. */
 public class MovieSteps {
 
     private final List<Movie> movies = new ArrayList<>();
-    private List<Movie> shown;
+    private List<String> shown = List.of();
 
     @Given("a movie {string} rated {string} released in {int} is in the catalog")
-    public void aMovieIsInTheCatalog(String title, String rating, int year) {
-        movies.add(new Movie(title, Rating.fromLabel(rating), "", LocalDate.of(year, 1, 1)));
+    public void addMovieToTheCatalog(String title, String label, int year) {
+        movies.add(new Movie(title, Rating.fromLabel(label), "", LocalDate.of(year, 1, 1)));
+    }
+
+    @Given("the catalog is empty")
+    public void theCatalogIsEmpty() {
+        movies.clear();
     }
 
     @When("I filter movies by rating {string}")
-    public void iFilterMoviesByRating(String rating) {
-        MovieCatalog catalog = new MovieCatalog(movies);
-        shown = catalog.byRating(Rating.fromLabel(rating));
+    public void filterMoviesByRating(String label) {
+        shown = new MovieCatalog(movies).byRating(Rating.fromLabel(label)).stream()
+                .map(Movie::title)
+                .toList();
+    }
+
+    /** Asks for every movie, so the limit never hides one. */
+    @When("I sort movies newest first")
+    public void sortMoviesNewestFirst() {
+        shown = new MovieCatalog(movies).newestFirst(movies.size()).stream()
+                .map(Movie::title)
+                .toList();
+    }
+
+    @When("I sort movies alphabetically")
+    public void sortMoviesAlphabetically() {
+        shown = new MovieCatalog(movies).titlesSorted();
     }
 
     @Then("I should see {string}")
-    public void iShouldSee(String title) {
-        assertTrue(shown.stream().anyMatch(m -> m.title().equals(title)),
-                "Expected to see movie: " + title);
+    public void shouldSee(String title) {
+        assertThat(shown).contains(title);
     }
 
     @Then("I should not see {string}")
-    public void iShouldNotSee(String title) {
-        assertFalse(shown.stream().anyMatch(m -> m.title().equals(title)),
-                "Expected not to see movie: " + title);
+    public void shouldNotSee(String title) {
+        assertThat(shown).doesNotContain(title);
+    }
+
+    @Then("I should see the titles {string} in that order")
+    public void shouldSeeTheTitlesInThatOrder(String titles) {
+        assertThat(shown).containsExactly(titles.split(", "));
     }
 
     @Then("I should see no movies")
-    public void iShouldSeeNoMovies() {
-        assertTrue(shown.isEmpty(), "Expected no movies, but found: " + shown);
+    public void shouldSeeNoMovies() {
+        assertThat(shown).isEmpty();
     }
 }
