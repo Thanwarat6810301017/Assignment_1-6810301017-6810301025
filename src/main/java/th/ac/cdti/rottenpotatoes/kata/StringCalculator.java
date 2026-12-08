@@ -15,7 +15,7 @@ public final class StringCalculator {
         if (numbers.isEmpty()) {
             return 0;
         }
-        String[] items = numbers.split(",");
+        String[] items = numbers.split("[,\\n]");
         int total = 0;
         for (String item : items) {
             total += Integer.parseInt(item);
