@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
 
 class MovieTest {
@@ -16,16 +17,12 @@ class MovieTest {
 
     @Test
     void rejectsBlankTitle() {
-        assertThatThrownBy(() -> new Movie(" ", Rating.G, "", LocalDate.of(1992, 11, 25)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("title");
+        assertThatThrownBy(() -> new Movie(" ", Rating.G, "", LocalDate.of(1992, 11, 25))).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("title");
     }
 
     @Test
     void rejectsReleaseBefore1930() {
-        assertThatThrownBy(() -> new Movie("Metropolis", Rating.G, "", LocalDate.of(1927, 1, 10)))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("1930");
+        assertThatThrownBy(() -> new Movie("Metropolis", Rating.G, "", LocalDate.of(1927, 1, 10))).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("1930");
     }
 
     @Test
@@ -36,20 +33,24 @@ class MovieTest {
     }
 
     @Test
-    void allowsUnratedMovieBefore1Nov1968() {
-        Movie movie = new Movie("Psycho", null, "", LocalDate.of(1960, 9, 8));
+    void acceptsReleaseOn1Jan1930() {
+        Movie movie = new Movie("All Quiet on the Western Front", null, "", LocalDate.of(1930, 1, 1));
+        assertThat(movie.releaseDate()).isEqualTo(LocalDate.of(1930, 1, 1));
+    }
+
+    @Test
+    void rejectsReleaseOn31Dec1929() {
+        assertThatThrownBy(() -> new Movie("Blackmail", null, "", LocalDate.of(1929, 12, 31))).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("1930");
+    }
+
+    @Test
+    void ratingMayBeMissingBefore1Nov1968() {
+        Movie movie = new Movie("2001", null, "", LocalDate.of(1968, 10, 31));
         assertThat(movie.rating()).isNull();
     }
 
     @Test
-    void rejectsUnratedMovieOnOrAfter1Nov1968() {
-        assertThatThrownBy(() -> new Movie("2001", null, "", LocalDate.of(1968, 11, 1)))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void allowsRatedMovieOn1Nov1968() {
-        Movie movie = new Movie("2001", Rating.G, "", LocalDate.of(1968, 11, 1));
-        assertThat(movie.rating()).isEqualTo(Rating.G);
+    void ratingIsRequiredFrom1Nov1968() {
+        assertThatThrownBy(() -> new Movie("Night of the Living Dead", null, "", LocalDate.of(1968, 11, 1))).isInstanceOf(IllegalArgumentException.class);
     }
 }
