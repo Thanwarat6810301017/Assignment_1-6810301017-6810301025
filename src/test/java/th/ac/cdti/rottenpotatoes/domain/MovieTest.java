@@ -53,4 +53,10 @@ class MovieTest {
     void ratingIsRequiredFrom1Nov1968() {
         assertThatThrownBy(() -> new Movie("Night of the Living Dead", null, "", LocalDate.of(1968, 11, 1))).isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void nullDescriptionBecomesEmpty() {
+        Movie movie = new Movie("Aladdin", Rating.G, null, LocalDate.of(1992, 11, 25));
+        assertThat(movie.description()).isEmpty();
+    }
 }
