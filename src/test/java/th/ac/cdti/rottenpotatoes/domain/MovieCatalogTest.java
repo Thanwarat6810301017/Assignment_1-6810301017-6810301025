@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -62,5 +63,22 @@ class MovieCatalogTest {
 
         assertThatThrownBy(() -> new MovieCatalog(movies))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void findByRatingReturnsMoviesWithThatRating() {
+        List<Movie> result = catalog.findByRating(Rating.R);
+
+        assertThat(result).hasSize(2);
+        assertThat(result)
+                .extracting(Movie::title)
+                .containsExactly("The Terminator", "When Harry Met Sally");
+    }
+
+    @Test
+    void findByRatingWithNullReturnsAllMovies() {
+        List<Movie> result = catalog.findByRating(null);
+
+        assertThat(result).hasSize(5);
     }
 }
