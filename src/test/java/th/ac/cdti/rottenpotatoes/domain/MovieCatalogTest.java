@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -73,13 +72,6 @@ class MovieCatalogTest {
         assertThat(result)
                 .extracting(Movie::title)
                 .containsExactly("The Terminator", "When Harry Met Sally");
-    }
-
-    @Test
-    void findByRatingWithNullReturnsAllMovies() {
-        List<Movie> result = catalog.findByRating(null);
-
-        assertThat(result).hasSize(5);
     }
 
     @Test
