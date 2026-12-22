@@ -67,4 +67,24 @@ public class MovieSteps {
     public void shouldSeeNoMovies() {
         assertThat(shown).isEmpty();
     }
+
+    private Throwable rejection;
+
+    @Given("an unrated movie {string} released in {int} is in the catalog")
+    public void addUnratedMovieToTheCatalog(String title, int year) {
+        movies.add(new Movie(title, null, "", LocalDate.of(year, 1, 1)));
+    }
+
+    @When("I try to add an unrated movie {string} released in {int}")
+    public void tryToAddAnUnratedMovie(String title, int year) {
+        rejection = org.assertj.core.api.Assertions.catchThrowable(
+                () -> addUnratedMovieToTheCatalog(title, year));
+    }
+
+    @Then("the movie should be rejected because a rating is required")
+    public void theMovieShouldBeRejected() {
+        assertThat(rejection)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("rating is required");
+    }
 }
