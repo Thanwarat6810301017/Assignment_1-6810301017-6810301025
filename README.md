@@ -1,84 +1,98 @@
-# Rotten Potatoes (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
+# Rotten Potatoes – Movie Catalog
 
-Template repository for Lab L1 (310-2205 Software Engineering, semester 2/2569).
+**310-2205 Software Engineering | Semester 2/2569**
 
-![ci](https://github.com/Thanwarat6810301017/Assignment_1-6810301017-6810301025/actions/workflows/ci.yml/badge.svg)
+Rotten Potatoes is a movie catalog designed for parents and moviegoers who want to find suitable movies without checking every title individually.
 
-แก้ `<you>/<repo>` ในบรรทัดบนเป็นชื่อ GitHub และชื่อ repository ของคุณ
-(Replace `<you>/<repo>` above with your GitHub user and repository name.)
+The system allows users to filter movies by rating and sort the results by movie name or release date.
 
-## เริ่มที่นี่ (Start here)
+[![CI](https://github.com/Thanwarat6810301017/Assignment_1-6810301017-6810301025/actions/workflows/ci.yml/badge.svg)](https://github.com/Thanwarat6810301017/Assignment_1-6810301017-6810301025/actions/workflows/ci.yml)
 
-1. เข้าสู่ระบบ GitHub แล้วกดปุ่ม **Use this template** ด้านขวาบน เลือก **Create a new repository**
-2. Owner = บัญชีของคุณ, Repository name = `rottenpotatoes-<รหัสนักศึกษา>`, Public, ไม่ติ๊ก Include all branches แล้วกด **Create repository from template**
-3. เปิด IntelliJ IDEA กด **Clone Repository**, เลือก GitHub ด้านซ้าย, เลือก repository ใหม่ของคุณ, กด Clone แล้วกด **Trust Project**
-4. เปิด Terminal ใน IntelliJ แล้วรัน `./mvnw -B verify` (Windows: `mvnw.cmd -B verify`) ต้องจบด้วย `BUILD SUCCESS`
-5. ทำ Lab L1 ตามสไลด์ แล้วกรอก `docs/L1.md`
+## Product Vision
 
-(Sign in, use this template to create `rottenpotatoes-<student id>` under your own account, clone it in IntelliJ IDEA, run `./mvnw -B verify`, then follow the L1 slides.)
+For parents and moviegoers who want to find a suitable movie without checking every title, Rotten Potatoes provides a movie catalog that lets users filter movies by rating and sort them by name or release date.
 
-## วิธี build
+Unlike an unfiltered movie list, our product shows only movies that match the rating selected by the user.
 
-How to build. Requires JDK 25 (check with `java -version`).
+## Target Users
 
+- Parents choosing suitable movies for their family.
+- Moviegoers looking for new releases.
+
+## Main Features
+
+- **Filter by rating:** Display movies matching the selected rating.
+- **Sort by name:** Organize movies by their names.
+- **Sort by release date:** Organize movies by release date.
+- **Empty result handling:** Display "No movies with this rating" when no movies match the selected rating.
+
+## Getting Started
+
+### Requirements
+
+- JDK 25
+- IntelliJ IDEA
+- Git
+
+### Build and Test
+
+Run the following commands in the project terminal.
+
+**Windows:**
+```powershell
+mvnw.cmd -B verify
+```
+
+**macOS / Linux:**
 ```bash
-./mvnw -B verify      # macOS / Linux
-mvnw.cmd -B verify    # Windows
+./mvnw -B verify
 ```
 
-## โครงสร้าง
+A successful build should finish with `BUILD SUCCESS`.
 
-Project structure.
+## Project Links
 
-```
-.devcontainer/devcontainer.json   ตั้งค่า Dev Container / Codespaces (JDK 25)
-.github/workflows/ci.yml          CI: build + test + coverage ทุกครั้งที่ push
-.mvn/wrapper/, mvnw, mvnw.cmd     Maven Wrapper (ไม่ต้องติดตั้ง Maven เอง)
-docs/L1.md                        lab passport ของ L1 ที่ต้องกรอก
-docs/AI_LOG.md                    บันทึกการใช้ AI
-pom.xml                           ไฟล์ build: Java 25, Spring Boot 4.1.2, JaCoCo, Checkstyle
-src/main/java/.../Greeting.java   class ตัวอย่างให้ build เขียวตั้งแต่วันแรก
-src/test/java/.../GreetingTest.java  test ตัวอย่าง (JUnit 6 + AssertJ)
-```
+- **GitHub Repository:** [Rotten Potatoes](https://github.com/Thanwarat6810301017/Assignment_1-6810301017-6810301025)
+- **GitHub Project Board:** [View Project Board](https://github.com/users/6810301025-ux/projects/2)
 
-## L1 checklist
+## Project Documentation
 
-Lab L1 checklist.
+| File | Description |
+|---|---|
+| `docs/vision.md` | Product vision and customer confirmation |
+| `docs/stories.md` | Prioritized user stories |
+| `docs/intent/movie-filter.md` | Movie filter intent |
+| `docs/lofi/` | Low-fidelity storyboards |
+| `docs/board/board.png` | Project board evidence |
+| `docs/AI_LOG.md` | AI usage record |
 
-- [ ] build เขียว: `./mvnw -B verify` ผ่านบนเครื่องของคุณ (build is green)
-- [ ] commit แดง: เพิ่ม `FizzBuzzTest` แล้ว commit ตอนที่ test ยังไม่ผ่าน (red commit)
-- [ ] commit เขียว: เขียน `FizzBuzz` ให้ test ผ่าน แล้ว commit (green commit)
-- [ ] push แล้ว CI เขียวบน GitHub (push and CI is green)
-- [ ] กรอก `docs/L1.md` ครบ (lab passport filled in)
+## Risks and Mitigation
 
-## ที่มาของเครื่องมือ
-
-Where the tools come from. ทุกรายการดาวน์โหลดจากผู้พัฒนาโดยตรงผ่าน HTTPS (checked 6 Nov 2026).
-
-| เครื่องมือ (tool) | ผู้ดูแล (maintainer) | แหล่ง (source) |
-|---|---|---|
-| JDK 25 Eclipse Temurin | Eclipse Adoptium | adoptium.net; Windows `winget install EclipseAdoptium.Temurin.25.JDK`; macOS `brew install --cask temurin@25` |
-| Git | Git project, Git for Windows | git-scm.com (macOS: Xcode Command Line Tools) |
-| IntelliJ IDEA (free, unified since 2025.3) | JetBrains | jetbrains.com/idea |
-| Apache Maven 3.9.11 | Apache Software Foundation | `mvnw` downloads it from repo.maven.apache.org and checks the SHA-256 pinned in `.mvn/wrapper/maven-wrapper.properties` |
-| Spring Boot 4.1.2, JUnit 6.0.3, AssertJ 3.27.7, Mockito 5.23.0, JaCoCo 0.8.14, maven-checkstyle-plugin 3.6.0 | Spring team (Broadcom), JUnit, AssertJ, Mockito, EclEmma, Apache Maven, Checkstyle | Maven Central, versions from the Spring Boot BOM (`./mvnw dependency:tree`) |
-| GitHub Actions `actions/checkout@v7`, `actions/setup-java@v6`, `actions/upload-artifact@v7` | GitHub | github.com/actions |
-| Dev container `mcr.microsoft.com/devcontainers/java:25`; VS Code extensions Extension Pack for Java (Microsoft), Spring Boot Tools (VMware), Cucumber (Cucumber) | Microsoft, VMware, Cucumber | mcr.microsoft.com, marketplace.visualstudio.com |
-
-ถ้าเพิ่ม dependency ใหม่ ให้ตรวจผู้ดูแลและแหล่งแบบเดียวกัน แล้วบันทึกใน `docs/L1.md` (Before adding a dependency, check its maintainer and source the same way and record it.)
-
-## นโยบาย AI ขั้น R0
-
-AI policy, level R0: ถามให้ AI อธิบายได้ แต่ห้ามวางcode หรือ test ที่ AI เขียนให้ และให้เขียนบรรทัด `AI used for: … / none` ใน `docs/L1.md`
-(Ask AI to explain, never paste AI-written code or tests; record it in the `AI used for:` line.)
-
-
-
-## ความเสี่ยงและแผนรับมือ
-
-| ความเสี่ยง | โอกาส | ผลกระทบ | แผนรับมือ | ผู้ดูแล |
+| Risk | Likelihood | Impact | Mitigation | Owner |
 |---|---|---|---|---|
-| ความต้องการไม่ตรงกับที่ customer proxy คาดไว้ | กลาง | สูง | ให้ customer proxy ยืนยัน vision และ story และตรวจอีกครั้งเมื่อมีการเปลี่ยน | Thanwarat6810301017 |
-| โค้ดหรือ test จาก AI ผิดจากข้อกำหนด | กลาง | สูง | อ่านทุกบรรทัด เขียน test จากข้อกำหนด และบันทึกใน `docs/AI_LOG.md` | 6810301025-ux |
-| แก้โค้ดแล้วฟีเจอร์เดิมพัง | กลาง | กลาง | รัน `./mvnw -B verify` ก่อน push และรอ CI เขียวก่อน merge | 6810301025-ux |
-| งานไม่ทันกำหนดส่ง | กลาง | สูง | ทำ story ตามลำดับความสำคัญ และเช็กบอร์ดร่วมกันสม่ำเสมอ | Thanwarat6810301017 |
+| Requirements do not match customer expectations | Medium | High | Ask the customer proxy to confirm the vision and user stories, and review changes | Thanwarat6810301017 |
+| AI-generated code or tests do not meet requirements | Medium | High | Review every line, write tests from requirements, and record AI usage in `docs/AI_LOG.md` | 6810301025-ux |
+| Existing features break after code changes | Medium | Medium | Run `./mvnw -B verify` before pushing and wait for green CI before merging | 6810301025-ux |
+| Work is not completed before the deadline | Medium | High | Prioritize stories and review the project board regularly | Thanwarat6810301017 |
+
+## Customer Confirmation
+
+- **Confirmed by:** Thanwarat6810301017
+- **Date:** 22 December 2026
+- **Feedback:** Vision and all 6 user stories match the requirements, and the priority order is appropriate.
+- **Empty result requirement:** Must display "No movies with this rating" alongside the empty list.
+
+## AI Policy
+
+This project follows the AI usage policy specified in the course requirements. AI assistance must be recorded in `docs/AI_LOG.md`.
+
+## Project Summary
+
+This project delivers the Rotten Potatoes movie catalog that allows parents and moviegoers to filter movies by rating, sort results by name or release date, and handle empty results clearly with the message "No movies with this rating". The project includes product vision, 6 prioritized user stories, low-fidelity storyboards, automated acceptance tests with CI, a project board, and a risk mitigation plan.
+
+## References
+
+- [GitHub Actions](https://github.com/features/actions)
+- [Apache Maven](https://maven.apache.org/)
+- [Spring Boot](https://spring.io/projects/spring-boot)
+- [JUnit](https://junit.org/)
