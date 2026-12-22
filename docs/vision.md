@@ -12,5 +12,7 @@
 - Moviegoers looking for new releases
 
 ## Customer confirmation
-- Confirmed by:
-- Date:
+- Confirmed by: Thanwarat6810301017
+- Date: 2026-12-22
+- Feedback: Vision and all 6 user stories match the requirements, and the priority order is appropriate (core browsing/filtering features first, catalog validation rules last).
+- Empty result: Must display "No movies with this rating" alongside the empty list.
