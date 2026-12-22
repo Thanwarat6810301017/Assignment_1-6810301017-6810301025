@@ -71,3 +71,14 @@ Where the tools come from. ทุกรายการดาวน์โหล�
 
 AI policy, level R0: ถามให้ AI อธิบายได้ แต่ห้ามวางcode หรือ test ที่ AI เขียนให้ และให้เขียนบรรทัด `AI used for: … / none` ใน `docs/L1.md`
 (Ask AI to explain, never paste AI-written code or tests; record it in the `AI used for:` line.)
+
+
+
+## ความเสี่ยงและแผนรับมือ
+
+| ความเสี่ยง | โอกาส | ผลกระทบ | แผนรับมือ | ผู้ดูแล |
+|---|---|---|---|---|
+| ความต้องการไม่ตรงกับที่ customer proxy คาดไว้ | กลาง | สูง | ให้ customer proxy ยืนยัน vision และ story และตรวจอีกครั้งเมื่อมีการเปลี่ยน | Thanwarat6810301017 |
+| โค้ดหรือ test จาก AI ผิดจากข้อกำหนด | กลาง | สูง | อ่านทุกบรรทัด เขียน test จากข้อกำหนด และบันทึกใน `docs/AI_LOG.md` | 6810301025-ux |
+| แก้โค้ดแล้วฟีเจอร์เดิมพัง | กลาง | กลาง | รัน `./mvnw -B verify` ก่อน push และรอ CI เขียวก่อน merge | 6810301025-ux |
+| งานไม่ทันกำหนดส่ง | กลาง | สูง | ทำ story ตามลำดับความสำคัญ และเช็กบอร์ดร่วมกันสม่ำเสมอ | Thanwarat6810301017 |
